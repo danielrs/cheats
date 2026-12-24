@@ -1,0 +1,15 @@
+% vault
+
+# vault: login
+
+vault login -method=<login_method> -no-print
+
+# vault: login (oidc)
+
+vault login -method=oidc -no-print
+
+# vault: get secret field
+
+vault kv get -field=<secret_field> <secret_path>
+
+$ login_method: echo 'oidc;token;userpass;github;ldap' | tr ';' '\n'
