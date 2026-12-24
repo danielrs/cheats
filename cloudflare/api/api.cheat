@@ -1,0 +1,6 @@
+% cf, api
+@ api, base
+
+# api: request
+
+curl -H "Authorization: Bearer $CF_API_TOKEN" -H "Content-Type: application/json" "https://<endpoint>/<path>" -X <method>

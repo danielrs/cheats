@@ -1,0 +1,14 @@
+% cf, vectorize, api
+@ api, base
+
+# vectorize: list indexes
+
+curl -H "Authorization: Bearer $CF_API_TOKEN" "https://<endpoint>/accounts/<CF_ACCOUNT_TAG>/vectorize/v2/indexes" -X GET
+
+# vectorize: create index
+
+curl -H "Authorization: Bearer $CF_API_TOKEN" -H "Content-Type: application/json" "https://<endpoint>/accounts/<CF_ACCOUNT_TAG>/vectorize/v2/indexes" -X POST -d '<index_json>'
+
+# vectorize: delete index
+
+curl -H "Authorization: Bearer $CF_API_TOKEN" "https://<endpoint>/accounts/<CF_ACCOUNT_TAG>/vectorize/v2/indexes/<index_name>" -X DELETE

@@ -1,0 +1,4 @@
+% api, base
+
+$ endpoint: echo 'api.cloudflare.com/client/v4'
+$ method: echo 'GET;POST;PUT;PATCH;DELETE;HEAD;OPTIONS' | tr ';' '\n'

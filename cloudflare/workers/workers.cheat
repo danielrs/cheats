@@ -1,0 +1,20 @@
+% cf, workers, api
+@ api, base
+
+# workers: list
+
+curl -H "Authorization: Bearer $CF_API_TOKEN" "https://<endpoint>/accounts/<CF_ACCOUNT_TAG>/workers/scripts" -X GET
+
+# workers: upload
+
+curl -H "Authorization: Bearer $CF_API_TOKEN" -H "Content-Type: application/javascript" "https://<endpoint>/accounts/<CF_ACCOUNT_TAG>/workers/scripts/<script_name>" -X PUT --data-binary '@<script_file>'
+
+; The metadata file must reference the script part, e.g. {"body_part": "main_js"}.
+
+# workers: upload (multipart)
+
+curl -H "Authorization: Bearer $CF_API_TOKEN" "https://<endpoint>/accounts/<CF_ACCOUNT_TAG>/workers/scripts/<script_name>" -X PUT -F 'main_js=@<script_file>;type=application/javascript' -F 'metadata=@<metadata_file>;type=application/json'
+
+# workers: delete
+
+curl -H "Authorization: Bearer $CF_API_TOKEN" "https://<endpoint>/accounts/<CF_ACCOUNT_TAG>/workers/scripts/<script_name>" -X DELETE

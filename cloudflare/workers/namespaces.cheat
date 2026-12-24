@@ -1,0 +1,28 @@
+% cf, wfp, api
+@ api, base
+
+# wfp: list namespaces
+
+curl -H "Authorization: Bearer $CF_API_TOKEN" "https://<endpoint>/accounts/<CF_ACCOUNT_TAG>/workers/dispatch/namespaces" -X GET
+
+# wfp: create namespace
+
+curl -H "Authorization: Bearer $CF_API_TOKEN" -H "Content-Type: application/json" "https://<endpoint>/accounts/<CF_ACCOUNT_TAG>/workers/dispatch/namespaces" -X POST -d '{"name": "<namespace>"}'
+
+# wfp: delete namespace
+
+curl -H "Authorization: Bearer $CF_API_TOKEN" "https://<endpoint>/accounts/<CF_ACCOUNT_TAG>/workers/dispatch/namespaces/<namespace>" -X DELETE
+
+# wfp: upload worker
+
+curl -H "Authorization: Bearer $CF_API_TOKEN" -H "Content-Type: application/javascript" "https://<endpoint>/accounts/<CF_ACCOUNT_TAG>/workers/dispatch/namespaces/<namespace>/scripts/<script_name>" -X PUT --data-binary '@<script_file>'
+
+; The metadata file must reference the script part, e.g. {"body_part": "main_js"}.
+
+# wfp: upload worker (multipart)
+
+curl -H "Authorization: Bearer $CF_API_TOKEN" "https://<endpoint>/accounts/<CF_ACCOUNT_TAG>/workers/dispatch/namespaces/<namespace>/scripts/<script_name>" -X PUT -F 'main_js=@<script_file>;type=application/javascript' -F 'metadata=@<metadata_file>;type=application/json'
+
+# wfp: delete worker
+
+curl -H "Authorization: Bearer $CF_API_TOKEN" "https://<endpoint>/accounts/<CF_ACCOUNT_TAG>/workers/dispatch/namespaces/<namespace>/scripts/<script_name>" -X DELETE
