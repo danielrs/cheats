@@ -1,0 +1,12 @@
+% go, go-testify
+@ go, go-test
+
+# go: suite test (testify)
+
+go test -v "<package_dir>" -count 1 -testify.m '^<suite_test_name>$'
+
+# go: suite test (testify, tags)
+
+go test -v -tags <tags> "<package_dir>" -count 1 -testify.m '^<suite_test_name>$'
+
+$ suite_test_name: rg --glob '*_test.go' --max-depth 1 --sort=path --no-heading --with-filename --line-number --replace '$1' '^func \([^)]+\) (Test\w*)\(.*' '<package_dir>' | awk 'sub(/^.*\//, "", $1)' --- --delimiter ':' --header-lines 0 --column 3

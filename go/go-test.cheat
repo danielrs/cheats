@@ -1,0 +1,43 @@
+% go, go-test
+
+# go: package
+
+go test -v "<package_dir>" -count 1
+
+# go: file
+
+go test -v "<test_file_dir>" -count 1 -run '^(<test_file_tests>)$'
+
+# go: single test
+
+go test -v "<package_dir>" -count 1 -run '^<test_name>$'
+
+# go: regex
+
+go test -v "<package_dir>" -count 1 -run '<test_regex>'
+
+# go: package (tags)
+
+go test -v -tags <tags> "<package_dir>" -count 1
+
+# go: file (tags)
+
+go test -v -tags <tags> "<test_file_dir>" -count 1 -run '^(<test_file_tests>)$'
+
+# go: single test (tags)
+
+go test -v -tags <tags> "<package_dir>" -count 1 -run '^<test_name>$'
+
+# go: regex (tags)
+
+go test -v -tags <tags> "<package_dir>" -count 1 -run '<test_regex>'
+
+$ package_dir: find . -type d | grep --invert-match -e "/\.git" -e "/node_modules" -e "/vendor" | sort
+
+$ test_name: rg --glob '*_test.go' --max-depth 1 --sort=path --no-heading --with-filename --line-number --replace '$1' '^func (Test\w*)\(.*' '<package_dir>' | awk 'sub(/^.*\//, "", $1)' --- --delimiter ':' --header-lines 0 --column 3
+
+$ test_file: find . -type f -name '*_test.go' | grep --invert-match -e "/\.git" -e "/node_modules" -e "/vendor" | sort
+
+$ test_file_dir: dirname "<test_file>"
+
+$ test_file_tests: rg --no-filename --no-line-number --replace '$1' '^func (Test\w*)\(.*' "<test_file>" | paste -sd '|' -
