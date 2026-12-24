@@ -1,0 +1,5 @@
+% base
+
+$ uname: uname -sr | awk '{print $1}' | tr '[:upper:]' '[:lower:]'
+
+$ clipboard_copy: if [ "<uname>" == "linux" ]; then echo 'xclip -selection c'; else echo 'pbcopy'; fi
