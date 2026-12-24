@@ -1,0 +1,32 @@
+% git, worktree
+@ git
+
+# worktree: list
+
+git worktree list
+
+# worktree: create with new branch
+
+git worktree add -b <new_branch> "<worktree_path>"
+
+# worktree: create from existing branch
+
+git worktree add "<worktree_path>" <local_branch>
+
+# worktree: remove
+
+git worktree remove "<worktree>"
+
+# worktree: create sibling and cd
+
+git worktree add -b <new_branch> "<sibling_worktree_path>" && cd "<sibling_worktree_path>"
+
+# worktree: remove and delete its branch
+
+cd "<main_worktree>" && git worktree remove "<worktree>" && git branch --delete <worktree_branch>
+
+$ main_worktree: git worktree list --porcelain | sed -n 's/^worktree //p' | head -n 1
+$ worktree: git worktree list --porcelain | sed -n 's/^worktree //p' | tail -n +2
+$ worktree_branch: git -C "<worktree>" branch --show-current
+$ new_branch_slug: echo "<new_branch>" | tr '/' '-'
+$ sibling_worktree_path: echo "<main_worktree>.<new_branch_slug>"

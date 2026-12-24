@@ -1,0 +1,91 @@
+% git
+
+# git: show commit
+
+git show <commit>
+
+# git: cherry-pick commit
+
+git cherry-pick <source_commit>
+
+; Folds the staged changes into <fixup_commit>. Requires git 2.44+.
+
+# git: fixup commit and autosquash
+
+git commit --fixup <fixup_commit> && git rebase --autostash --autosquash <fixup_commit>~1
+
+# git: undo last commit (keep changes)
+
+git reset --soft HEAD~1
+
+# git: checkout commit
+
+git checkout <commit>
+
+# git: checkout tag
+
+git checkout <tag>
+
+# git: unstage file
+
+git restore --staged -- ":/<staged_file>"
+
+; Discards the changes for good.
+
+# git: discard file changes
+
+git restore -- ":/<modified_file>"
+
+# git: create branch
+
+git switch --create <new_branch>
+
+# git: switch branch
+
+git switch <local_branch>
+
+# git: push new branch
+
+git push --set-upstream origin HEAD
+
+# git: force push (with lease)
+
+git push --force-with-lease
+
+# git: delete branch
+
+git branch --delete <local_branch>
+
+# git: delete branch (force)
+
+git branch --delete --force <local_branch>
+
+# git: delete branch (remote)
+
+git push <remote> --delete <remote_branch_name>
+
+; Only the commits after <after_commit> are moved, not <after_commit> itself.
+
+# git: rebase onto branch
+
+git rebase --onto <onto_branch> <after_commit>
+
+; Discards local commits and uncommitted changes.
+
+# git: hard reset to remote branch
+
+git reset --hard <remote_branch>
+
+$ commit: git log --oneline --decorate --- --header-lines 0 --column 1 --delimiter '\s+'
+$ source_commit: git log --oneline --decorate <source_branch> --- --header-lines 0 --column 1 --delimiter '\s+'
+$ fixup_commit: git log --oneline --decorate --- --header-lines 0 --column 1 --delimiter '\s+'
+$ after_commit: git log --oneline --decorate --- --header-lines 0 --column 1 --delimiter '\s+'
+$ tag: git tag
+$ staged_file: git diff --staged --name-only
+$ modified_file: git diff --name-only
+$ local_branch: git for-each-ref --format='%(refname:short)' refs/heads
+$ source_branch: git for-each-ref --format='%(refname:short)' refs/heads
+$ onto_branch: git for-each-ref --format='%(refname:short)' refs/heads
+$ remote_branch: git for-each-ref --format='%(refname:lstrip=2)' refs/remotes | grep -v '/HEAD$'
+$ remote: echo "<remote_branch>" | cut -d/ -f1
+$ remote_branch_name: echo "<remote_branch>" | cut -d/ -f2-
