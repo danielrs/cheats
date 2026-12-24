@@ -1,0 +1,8 @@
+% psql
+
+# psql: shell
+
+psql -h <host> -p <port> -U <username> <database>
+
+$ host: echo '127.0.0.1;' | tr ';' '\n'
+$ port: echo '5432;6432' | tr ';' '\n'
