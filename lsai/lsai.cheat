@@ -1,0 +1,7 @@
+% lsai
+
+# lsai: focus AI session (Zellij)
+
+zellij action focus-pane-id <ai_sessions_zellij>
+
+$ ai_sessions_zellij: lsai sessions --status idle,running,waiting,error --env ZELLIJ_SESSION_NAME=$ZELLIJ_SESSION_NAME --format json | jq --raw-output '["Provider", "Title", "Status", "Pane", "Directory"], (.[] | [.provider, .title, .status, .env.ZELLIJ_PANE_ID, .directory]) | @tsv' | column -t -s $'\t' --- --delimiter '\s\s+' --header-lines 1 --column 4
