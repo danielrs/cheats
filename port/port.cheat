@@ -1,0 +1,17 @@
+% port, lsof
+
+; lsof has no long flags: -n skips DNS lookups, -P shows port numbers, -i and -s filter by address and state.
+
+# port: list listening
+
+lsof -nP -iTCP -sTCP:LISTEN 2>/dev/null
+
+# port: what is using it
+
+lsof -nP -iTCP:<port> -sTCP:LISTEN 2>/dev/null
+
+# port: kill process
+
+kill <listening_pid>
+
+$ listening_pid: lsof -nP -iTCP -sTCP:LISTEN 2>/dev/null --- --header-lines 1 --column 2 --delimiter '\s+'
