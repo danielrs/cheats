@@ -1,0 +1,25 @@
+% argo, kube, kubectl
+
+# argo: list
+
+kubectl argo rollouts -n <namespace> list rollouts
+
+# argo: get
+
+kubectl argo rollouts -n <namespace> get rollout <rollout>
+
+# argo: retry
+
+kubectl argo rollouts -n <namespace> retry rollout <rollout>
+
+# argo: promote (full)
+
+kubectl argo rollouts -n <namespace> promote <rollout> --full
+
+# argo: set image
+
+kubectl argo rollouts -n <namespace> set image <rollout> <container>="<image>"
+
+$ namespace: kubectl get namespaces --- --header-lines 1 --column 1
+$ rollout: kubectl argo rollouts -n <namespace> list rollouts --- --header-lines 1 --column 1
+$ container: kubectl -n <namespace> get rollout/<rollout> -o jsonpath='{range .spec.template.spec.containers[*]}{.name}{"\n"}{end}'

@@ -1,0 +1,85 @@
+% kube, kubectl
+
+# k8s: switch context
+
+kubectl config use-context <context>
+
+# k8s: list resources
+
+kubectl -n <namespace> get <resource_type_or_all>
+
+# k8s: describe resource
+
+kubectl -n <namespace> describe <resource_type>/<resource>
+
+# k8s: edit resource
+
+kubectl -n <namespace> edit <resource_type>/<resource>
+
+# k8s: apply file
+
+kubectl -n <namespace> apply -f "<manifest_file>"
+
+# k8s: delete resource
+
+kubectl -n <namespace> delete <resource_type>/<resource>
+
+# k8s: events by time
+
+kubectl -n <namespace> get events --sort-by=.lastTimestamp
+
+# k8s: exec into pod
+
+kubectl -n <namespace> exec -it pods/<pod> -- bash
+
+# k8s: debug copy of pod
+
+kubectl -n <namespace> debug -it pods/<pod> --container <container> --copy-to <debug_pod_name> -- sh
+
+# k8s: port-forward pod
+
+kubectl -n <namespace> port-forward pods/<pod> <local_port>:<pod_port>
+
+# k8s: logs (pod)
+
+kubectl -n <namespace> logs --follow pods/<pod>
+
+# k8s: logs (container)
+
+kubectl -n <namespace> logs --follow pods/<pod> --container <container>
+
+# k8s: logs (previous crash)
+
+kubectl -n <namespace> logs --previous pods/<pod> --container <container>
+
+# k8s: restart deployment
+
+kubectl -n <namespace> rollout restart deployments/<deployment>
+
+# k8s: exec into deployment
+
+kubectl -n <namespace> exec -it deployments/<deployment> -- bash
+
+# k8s: logs (deployment)
+
+kubectl -n <namespace> logs --follow deployments/<deployment>
+
+# k8s: roll back deployment (to previous)
+
+kubectl -n <namespace> rollout undo deployments/<deployment>
+
+# k8s: roll back deployment (to revision)
+
+kubectl -n <namespace> rollout undo deployments/<deployment> --to-revision=<revision>
+
+$ context: kubectl config get-contexts -o name
+$ namespace: kubectl get namespaces --- --header-lines 1 --column 1
+$ resource_type_or_all: echo 'all;pods;jobs;replicasets;deployments;services;networkpolicies;vaultsecrets' | tr ';' '\n'
+$ resource_type: echo 'pods;jobs;replicasets;deployments;services;networkpolicies;vaultsecrets' | tr ';' '\n'
+$ resource: kubectl -n <namespace> get <resource_type> --- --header-lines 1 --column 1
+$ manifest_file: rg --files --glob '*.yaml' --glob '*.yml' | sort
+$ pod: kubectl -n <namespace> get pods --- --header-lines 1 --column 1
+$ container: kubectl -n <namespace> get pods/<pod> -o jsonpath='{range .spec.containers[*]}{.name}{"\n"}{end}'
+$ pod_port: kubectl -n <namespace> get pods/<pod> -o jsonpath='{range .spec.containers[*].ports[*]}{.containerPort}{"\n"}{end}'
+$ deployment: kubectl -n <namespace> get deployments --- --header-lines 1 --column 1
+$ revision: kubectl -n <namespace> rollout history deployments/<deployment> | grep -v '^$' --- --header-lines 2 --column 1
