@@ -1,0 +1,11 @@
+% docker, image
+
+# docker: build and tag
+
+docker build --tag <image_tag> .
+
+# docker: run shell in image
+
+docker run --rm -it --entrypoint sh <image>
+
+$ image: docker images --format '{{.Repository}}:{{.Tag}}' | grep -v 'none>'

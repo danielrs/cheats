@@ -1,0 +1,23 @@
+% docker, compose
+
+# docker: compose up
+
+docker compose up --detach
+
+# docker: compose logs
+
+docker compose logs --follow <service>
+
+# docker: compose exec shell
+
+docker compose exec <service> sh
+
+# docker: psql into postgres container
+
+docker compose exec -it postgres psql -U postgres -d <database>
+
+# docker: compose down
+
+docker compose down
+
+$ service: docker compose config --services
